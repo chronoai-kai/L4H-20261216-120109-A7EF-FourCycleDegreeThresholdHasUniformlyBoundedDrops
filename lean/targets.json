@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-120109-A7EF-FourCycleDegreeThresholdHasUniformlyBoundedDrops",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "70bca46a88792f659060c442b260286a1b3023be4c5c4b80d4342119ba37b835",
+      "source": {
+        "revision": "57aff46bf062a989ab8f05f7f9cab8e11f4074db",
+        "path": "README.md",
+        "sha256": "cbe9d0d78a56a235e49061a535a4379512d81a0d3a4b8c5eed51592f849f1e8d",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section 2.5, printed p. 266, formula (2), strict bound for every larger order with one absolute constant.\n第 2.5 节，印刷第 266 页，公式（2）。同一绝对常数给出所有较晚图阶的严格不等式。",
+        "prior_credit": "Paul Erdős posed the bounded-drop question. Parsons and Burr with coauthors supplied bounds on the related star Ramsey numbers. Luis Boza's 2026 preprint gives more exact values, inequalities and finite ranges.\nPaul Erdős 提出有界回落问题。Parsons 和 Burr 等人给出相关星图 Ramsey 数的界。Luis Boza 的 2026 年预印本给出更多精确值、不等式和有限范围结论。"
+      },
+      "reading": {
+        "en": {
+          "statement": "Is there an absolute constant $c>0$ such that for every pair of positive integers $n<m$,\n$$f(m)>f(n)-c$$\nholds?",
+          "title": "Are the drops in the minimum degree threshold for a four-cycle uniformly bounded? (Erdős Problem 85)",
+          "value": "The target compares every later graph order with each earlier one. One bound would control even drops accumulated over many changes of order."
+        },
+        "zh": {
+          "statement": "是否存在绝对常数 $c>0$，使任意正整数 $n<m$ 都满足下式？\n$$f(m)>f(n)-c$$",
+          "title": "迫使出现四圈的最小度阈值的回落是否一致有界？（Erdős 第 85 题）",
+          "value": "命题对每对先后图阶作比较。同一个常数须控制跨越多个图阶的累计回落。"
+        }
+      }
+    }
+  }
 }
