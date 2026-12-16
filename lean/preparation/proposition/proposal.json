@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is there an absolute constant $c>0$ such that for every pair of positive integers $n<m$,\n$$f(m)>f(n)-c$$\nholds?",
+      "id": "uniform-drop-en",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ c : ℕ, 0 < c ∧\n    ∀ n m : ℕ, 0 < n → n < m →\n      erdos85Threshold n < erdos85Threshold m + c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否存在绝对常数 $c>0$，使任意正整数 $n<m$ 都满足下式？\n$$f(m)>f(n)-c$$",
+      "id": "uniform-drop-zh",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ c : ℕ, 0 < c ∧\n    ∀ n m : ℕ, 0 < n → n < m →\n      erdos85Threshold n < erdos85Threshold m + c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every simple undirected graph on $n$ vertices with minimum degree at least $k$ contains a copy of $C_4$. Here $C_4$ is the cycle on four vertices and the copy may have chords in the host graph.",
+      "id": "forcing-condition",
+      "lean_fragment": "def erdos85ForcesFourCycle (n k : ℕ) : Prop :=\n  ∀ G : SimpleGraph (Fin n), k ≤ G.minDegree →\n    SimpleGraph.IsContained (SimpleGraph.cycleGraph 4) G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, let $f(n)$ be the smallest integer $k$ such that every simple undirected graph on $n$ vertices with minimum degree at least $k$ contains a copy of $C_4$.",
+      "id": "least-threshold",
+      "lean_fragment": "noncomputable def erdos85Threshold (n : ℕ) : ℕ :=\n  sInf {k : ℕ | erdos85ForcesFourCycle n k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The threshold exists because $k=n$ satisfies the condition vacuously. At orders one, two and three the definition includes this vacuous forcing.",
+      "id": "threshold-existence",
+      "lean_fragment": "theorem erdos85ForcingDegrees_nonempty (n : ℕ) (hn : 0 < n) :\n    {k : ℕ | erdos85ForcesFourCycle n k}.Nonempty := by\n  classical\n  letI : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩\n  refine ⟨n, ?_⟩\n  change erdos85ForcesFourCycle n n\n  intro G hG\n  have hlt : G.minDegree < n := by\n    simpa only [Fintype.card_fin] using G.minDegree_lt_card\n  exact (Nat.not_le_of_lt hlt hG).elim",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Because the threshold values are integers, the constant may be taken to be a positive integer.",
+      "id": "integer-constant",
+      "lean_fragment": "  ∃ c : ℕ, 0 < c ∧\n    ∀ n m : ℕ, 0 < n → n < m →\n      erdos85Threshold n < erdos85Threshold m + c",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e3fd7cfae34291c87bfceb865da7546d5b1e8be7",
+  "reading": {
+    "en": {
+      "contribution": "The Lean4Human statement gives the least forcing degree on positive graph orders and expresses Erdős's strict inequality as an equivalent inequality using addition.",
+      "credit": "Paul Erdős's 1994 paper poses the question, and his 1995 and 1996 papers restate it. Parsons and Burr with coauthors obtained related star Ramsey bounds. Luis Boza's arXiv v2 adds exact values, inequalities, and finite-range results.",
+      "motivation": "A single constant would bound the loss in the minimum degree that forces a four-cycle when the vertex count grows, even across widely separated orders.",
+      "statement": "Is there an absolute constant $c>0$ such that for every pair of positive integers $n<m$,\n$$f(m)>f(n)-c$$\nholds?",
+      "title": "Are the drops in the minimum degree threshold for a four-cycle uniformly bounded? (Erdős Problem 85)"
+    },
+    "zh": {
+      "contribution": "Lean4Human 形式化定义了各正图阶的最小迫使阈值，并用加法写出等价的严格不等式，使同一个正整数常数约束所有图阶对。",
+      "credit": "Paul Erdős 的 1994 年论文提出这项弱问，1995 年与 1996 年的论文重述。Parsons 和 Burr 等人给出相关星图拉姆齐数的界，Luis Boza 的预印本第 2 版补充精确值、不等式和有限范围结论。",
+      "motivation": "同一个常数要控制任意两个正图阶之间阈值的回落，因此即使图阶相隔很远，迫使出现四圈所需的最小度损失也有统一上限。",
+      "statement": "是否存在绝对常数 $c>0$，使任意正整数 $n<m$ 都满足下式？\n$$f(m)>f(n)-c$$",
+      "title": "迫使出现四圈的最小度阈值的回落是否一致有界？（Erdős 第 85 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-120109-A7EF-FourCycleDegreeThresholdHasUniformlyBoundedDrops",
+  "review_scope": {
+    "boundary_cases": "For n = 1, 2, 3 the threshold equals n. A four-vertex star avoids a four-cycle and every four-vertex graph of minimum degree at least two contains one, so f(4) = 2. This entails c ≥ 2. The hypothesis 0 < n excludes the empty vertex set.",
+    "correspondence": {
+      "conclusion": "The strict comparison f(m) > f(n) − c is equivalent over the integers or reals to f(n) < f(m) + c. For a natural number constant the latter comparison is the same over the naturals.",
+      "correspondence": "For each positive n, the empty-edge graph rules out all nonpositive integer thresholds and k = n gives a natural witness. The natural infimum is the least threshold. In the 1996 formulation f(n) = h(n) + 1 since the maximum among four-cycle-free graphs is attained.",
+      "definitions": "On n > 0, f(n) is the least degree threshold that forces a four-cycle in every simple graph on n vertices. Relabel onto Fin n, take the minimum degree, and interpret containment as an injective graph homomorphism from the four-cycle.",
+      "hypotheses": "Lean requires 0 < c, 0 < n and n < m, so both graph orders are positive and the same admissible constant applies to every ordered pair.",
+      "reviewer": "site-review-14usZKD5Hgra2UVPfGaW3kyYLrN29KJLXvpYdAUrJr8",
+      "scope": "The target answers the bounded-drop question over all graph orders and all separations. Adjacent monotonicity, eventual monotonicity, bounded error from square-root growth, and the question about replacing the four-cycle each have their own scope.",
+      "source_statement": "Erdős's 1994 Section 2.5 equation (2) asks for one absolute constant c with f(m) > f(n) − c for every m > n. Part II, Problem 14 in 1995 repeats it. Equation (5) in 1996 uses h, the largest minimum degree of a four-cycle-free graph."
+    },
+    "dependencies": "At Mathlib commit 0df444a360eaa60ab8c11dca51a86af692955474, cycleGraph and IsContained specify the subgraph, minDegree_lt_card with card_fin gives the threshold witness, and Nat.sInf_mem and Nat.sInf_le characterize its least element.",
+    "domains": "All simple undirected graphs on n vertices are represented up to relabeling by SimpleGraph (Fin n). Natural numbers suffice for the threshold and the positive constant, using the edgeless graph and upward rounding, respectively.",
+    "nonvacuity": "The witness k = n guarantees existence of the threshold at every positive order. For n ≥ 4, the complete graph has degree n − 1 and contains a four-cycle. The pair n = 3, m = 4 shows that the comparison imposes a real restriction on c.",
+    "preparer": "site-publication-e3fd7cfae34291c87bfceb865da7546d5b1e8be7",
+    "reviewer": "site-review-14usZKD5Hgra2UVPfGaW3kyYLrN29KJLXvpYdAUrJr8",
+    "source_sha256": "0dd4701e99fcd9ecbf042cd0b580fd25b1ed12958e339c6dceadfa27a8eba8b8",
+    "target_digest": "70bca46a88792f659060c442b260286a1b3023be4c5c4b80d4342119ba37b835"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Section 2.5, printed p. 266, formula (2), strict bound for every larger order with one absolute constant.\n第 2.5 节，印刷第 266 页，公式（2）。同一绝对常数给出所有较晚图阶的严格不等式。",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the bounded-drop question. Parsons and Burr with coauthors supplied bounds on the related star Ramsey numbers. Luis Boza's 2026 preprint gives more exact values, inequalities and finite ranges.\nPaul Erdős 提出有界回落问题。Parsons 和 Burr 等人给出相关星图 Ramsey 数的界。Luis Boza 的 2026 年预印本给出更多精确值、不等式和有限范围结论。",
+    "revision": "e3fd7cfae34291c87bfceb865da7546d5b1e8be7",
+    "sha256": "0dd4701e99fcd9ecbf042cd0b580fd25b1ed12958e339c6dceadfa27a8eba8b8"
+  },
+  "source_digest": "0dd4701e99fcd9ecbf042cd0b580fd25b1ed12958e339c6dceadfa27a8eba8b8",
+  "sources": {
+    "README.md": {
+      "sha256": "0dd4701e99fcd9ecbf042cd0b580fd25b1ed12958e339c6dceadfa27a8eba8b8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Classical in\n/-- Whether the minimum-degree bound forces an ordinary four-cycle subgraph. -/\ndef erdos85ForcesFourCycle (n k : ℕ) : Prop :=\n  ∀ G : SimpleGraph (Fin n), k ≤ G.minDegree →\n    SimpleGraph.IsContained (SimpleGraph.cycleGraph 4) G\n\ntheorem erdos85ForcingDegrees_nonempty (n : ℕ) (hn : 0 < n) :\n    {k : ℕ | erdos85ForcesFourCycle n k}.Nonempty := by\n  classical\n  letI : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩\n  refine ⟨n, ?_⟩\n  change erdos85ForcesFourCycle n n\n  intro G hG\n  have hlt : G.minDegree < n := by\n    simpa only [Fintype.card_fin] using G.minDegree_lt_card\n  exact (Nat.not_le_of_lt hlt hG).elim\n\n/-- The least forcing threshold, at the positive orders used in the target. -/\nnoncomputable def erdos85Threshold (n : ℕ) : ℕ :=\n  sInf {k : ℕ | erdos85ForcesFourCycle n k}\n\n/-- The uniform bound on all later drops, with strict inequality. -/\ndef wishpool_target_prop : Prop :=\n  ∃ c : ℕ, 0 < c ∧\n    ∀ n m : ℕ, 0 < n → n < m →\n      erdos85Threshold n < erdos85Threshold m + c\n",
+    "state": "preparing",
+    "target_digest": "70bca46a88792f659060c442b260286a1b3023be4c5c4b80d4342119ba37b835"
+  },
+  "target_id": "proposition"
+}
