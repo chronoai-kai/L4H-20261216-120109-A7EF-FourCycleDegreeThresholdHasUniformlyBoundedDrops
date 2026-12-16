@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The condition includes n = 1, 2, 3. If an eventual reading of the weak question is used, enlarging one constant covers the finite set of earlier n since thresholds are nonnegative.",
+      "clause": "uniform-drop-en",
+      "conclusion": "Adding c on both sides of the strict source inequality gives f(n) < f(m) + c without natural-number subtraction.",
+      "definitions": "erdos85Threshold is f at positive orders through the least forcing-degree construction on simple finite graphs.",
+      "dependencies": "The clause uses the least-threshold definition and elementary order arithmetic under the natural-to-integer interpretation.",
+      "hypotheses": "The source's graph order is a positive integer. Lean states positivity of n explicitly, and strict n < m yields positivity of m.",
+      "nonvacuity": "The comparison for n = 3 and m = 4 rules out c = 1. Its inclusion is compatible with the existence of a larger global bound.",
+      "quantifiers": "A single positive c is chosen before n and m. Every pair with 0 < n < m is tested, regardless of their distance.",
+      "scope_and_credit": "Paul Erdős is the author of the exact weak question in 1994, Section 2.5 equation (2). The 1995 and 1996 versions corroborate the same uniform comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All positive graph orders, including orders one through three, are covered in both localized versions.",
+      "clause": "uniform-drop-zh",
+      "conclusion": "The Chinese display retains the same strict greater-than and subtraction as the English display. The Lean addition form is equivalent.",
+      "definitions": "The Chinese assumptions define f(n) by the same least forcing-degree condition and expressly permit chords in the host graph.",
+      "dependencies": "The decoded localized displays rendered under KaTeX 0.19.1 with the same MathML as the English formula and the receipt.",
+      "hypotheses": "The Chinese notation n<m is strict, and its restriction to positive integers agrees with the two Lean order hypotheses.",
+      "nonvacuity": "The Chinese question includes the genuine drop from three vertices to four and compares orders at every larger separation.",
+      "quantifiers": "“存在绝对常数” is one outer existential quantifier and “任意正整数” is the universal quantifier over both graph orders.",
+      "scope_and_credit": "The Chinese question renders Erdős's 1994 weak question and preserves authorship of the mathematical problem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A graph with fewer than four vertices has no injective four-cycle copy. A complete graph on four vertices contains a copy with chords.",
+      "clause": "forcing-condition",
+      "conclusion": "The predicate forces a four-cycle whenever the degree hypothesis holds, which is the implication in Erdős's definition.",
+      "definitions": "cycleGraph 4 is the four-vertex cycle. IsContained is existence of an injective graph homomorphism and therefore permits chords in the host graph.",
+      "dependencies": "Mathlib defines cycleGraph on Fin and uses injective homomorphisms in Copy. Its finite-graph lemmas connect minDegree to every vertex degree.",
+      "hypotheses": "The bound k ≤ G.minDegree is equivalent to requiring at least k neighbors for each vertex when the vertex set is nonempty.",
+      "nonvacuity": "At orders n ≥ 4 the complete graph realizes the degree n − 1 and satisfies the forcing condition at that bound.",
+      "quantifiers": "For fixed n and k, the Lean predicate quantifies over every simple graph on Fin n, which represents every n-vertex simple graph up to relabeling.",
+      "scope_and_credit": "The ordinary four-cycle comes from Erdős's definition of a cycle of length four. The Lean predicate records that graph notion explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For one, two, and three vertices a complete graph excludes every k below n and the degree bound k = n supplies the threshold.",
+      "clause": "least-threshold",
+      "conclusion": "All integer forcing degrees are positive and their least value is represented by the natural threshold in the file.",
+      "definitions": "For naturals, sInf of this nonempty set belongs to the set and is at most any member, giving exactly the smallest forcing degree.",
+      "dependencies": "Nat.sInf_mem, Nat.sInf_le, and the local lemma erdos85ForcingDegrees_nonempty give the interpretation of this definition.",
+      "hypotheses": "The graph with no edges on positive n satisfies every nonpositive degree lower bound and contains no four-cycle.",
+      "nonvacuity": "The natural forcing set contains n for every allowed graph order and its least element is positive.",
+      "quantifiers": "For each fixed positive n, the set ranges over degree bounds k and takes the least k satisfying the universal graph implication.",
+      "scope_and_credit": "The least-threshold convention is Erdős's 1994 and 1995 definition. The 1996 maximum-minimum-degree function is one less at every positive order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When fewer than four vertices are available, the saturated degree bound is impossible and lower bounds are refuted by the complete graph.",
+      "clause": "threshold-existence",
+      "conclusion": "The assumed k = n degree inequality contradicts G.minDegree < n and establishes membership of n in the forcing set.",
+      "definitions": "A degree is at most the number of other vertices, and minDegree_lt_card gives the needed strict inequality at positive orders.",
+      "dependencies": "The helper combines SimpleGraph.minDegree_lt_card with Fintype.card_fin and eliminates the contradiction via Nat.not_le_of_lt.",
+      "hypotheses": "The hypothesis 0 < n yields a Nonempty instance on Fin n so that the strict bound on minimum degree applies.",
+      "nonvacuity": "Vacuity of the forcing implication at k = n supplies an actual witness for the threshold set at every allowed order. For n ≥ 4 there are also nonvacuous forcing thresholds.",
+      "quantifiers": "For each positive n the helper supplies k = n as a single forcing bound for all simple graphs on Fin n.",
+      "scope_and_credit": "The witness explains how Erdős's smallest-integer definition applies at small positive orders. It supplies a definition lemma for the Lean formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A pair whose drop is exactly equal to c fails the strict comparison. A witness c must be strictly larger than that drop.",
+      "clause": "integer-constant",
+      "conclusion": "If the strict bound holds for c, it holds for each larger constant. A natural witness also serves directly as a real one.",
+      "definitions": "Use a positive natural number c at least as large as the real witness. For integer threshold values, addition and order agree with their natural interpretation.",
+      "dependencies": "The equivalence uses upward rounding, preservation of strict order under addition, and the integer-valued threshold.",
+      "hypotheses": "The source's absolute constant can always be increased to a positive one. Lean explicitly requires positivity of the chosen natural witness.",
+      "nonvacuity": "The pair with f(3) = 3 and f(4) = 2 requires a natural witness of at least two, illustrating the effect of strictness.",
+      "quantifiers": "One positive real constant can be rounded up once for the entire collection of pairs, preserving every comparison.",
+      "scope_and_credit": "Positive integrality of the witness is an equivalent presentation of Erdős's absolute-constant question in the Lean target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4ffba8b8e5dcd73712727d1233fb3713f1ef5cd9a65b600939ea30546966990d",
+  "repository": "lean4human/L4H-20261216-120109-A7EF-FourCycleDegreeThresholdHasUniformlyBoundedDrops",
+  "reviewer_operation": "site-review-14usZKD5Hgra2UVPfGaW3kyYLrN29KJLXvpYdAUrJr8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The author's 1994 printed page 266 and 1995 printed page 178 explicitly ask for an absolute bound on all later drops. The 1996 printed page 8 phrases the same comparison with h, and f(n) = h(n) + 1 because a four-cycle-free graph of largest minimum degree exists at every positive order. The manuscript preserves the strict comparison and a single constant outside the order quantifiers. It captures both outcomes. A proof gives a uniform bound and a disproof gives, for each proposed positive constant, positive n < m whose drop is at least that constant. The 1993 bibliographic pointer is left unverified and the 1994 reference records sourceYear.",
+  "source_digest": "0dd4701e99fcd9ecbf042cd0b580fd25b1ed12958e339c6dceadfa27a8eba8b8",
+  "target_id": "proposition"
+}
